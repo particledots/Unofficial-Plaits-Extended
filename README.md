@@ -1,11 +1,13 @@
-# Unofficial Plaits Extended
+# Weaves Extended
+
+(Version 0.3.0, 2 Dec 2026: restyled and renamed; it was "Unofficial Plaits Extended". Same plug-in underneath, so old projects open in it.)
 
 A community AU / VST3 instrument for Logic Pro (and other hosts) that plays the Plaits macro-oscillator engines **plus the
 extra models from Rubato Audio's Plaits Palette** and the community models in it. 95 models in one plug-in.
 
 This is not a Mutable Instruments, Emilie Gillet or Rubato Audio product, and none of them support it.
 
-Same approach as the other plugins in this series (Unofficial Beads / Rings / Plaits / Elements): the DSP is the original open-source
+Same approach as the other plugins in this series (Thirty Heads / Wrongs / Plaits / Chladni, formerly Unofficial Beads / Rings / Plaits / Elements): the DSP is the original open-source
 code, wrapped with JUCE, built on GitHub Actions so nothing has to be compiled locally.
 
 ## What is in it
@@ -23,7 +25,17 @@ bundled demo data is encoded from TTS-generated audio with no stated data licenc
 1. Open the **Actions** tab, pick the latest passing run, download the **Plaits-Extended-macOS** artifact.
 2. Follow `INSTALL.txt` inside it.
 
+## The panel (0.3.0)
+
+Black panel with gold hairline frames: Model, Sound (named by the model), Pitch, Decay and Low-pass gate, Envelope. Cosmetic change only: all 15 controls keep their names, order, ranges and defaults; plug-in codes are unchanged (aumu PlEx Ptdt); projects saved by 0.2.0 load as saved. New: a Zoom menu (75-200%, stored with the project; old projects open at 100%).
+
+Confirmed by the owner in Logic on 2 Dec 2026 ("everything works and looks good"; which Mac was not named, the Intel Mac list was asked for; M4 not reported separately). Checked in CI (`WeavesCheck`, 978 checks): control list identical to 0.2.0, saved projects load, title and every text fit in the drawn pixels at 75/100/150/200% for all 95 models, and the 30-times-a-second update is lighter than redrawing the whole panel (0.3 ms against 1.9 ms at 100%). The macOS build checks the AU identity. Panel pictures are on the `panel-pictures` branch.
+
+If Logic still shows the old name: Plug-in Manager, Reset & Rescan Selection, then restart Logic. Delete the old "Unofficial Plaits Extended" .vst3 by hand; the installer removes the old .component.
+
 ## What has and has not been verified
+
+(Rows below are from 0.2.0 unless dated.)
 
 Confirmed by the GitHub macOS build (Actions run for commit `46d3d1e`) and, for the tests, also on Linux with both g++ and clang.
 
@@ -56,6 +68,7 @@ Known behaviour: Kick, Skins, Circuit Zaps and Metalwork only sound when trigger
 - `third_party/` vendored DSP; `third_party/PALETTE_VERSION` records the exact source commits
 - `tools/vendor_palette.sh` re-copies the DSP (and applies the two small patches that lift the firmware's 32-engine limit)
 - `tools/gen_models.py` regenerates the model list, engine config, source list and credits from the Palette catalog
+- `check/` the panel check program (`WeavesCheck`) and its golden files from 0.2.0; `fonts/` Space Grotesk and Marcellus (OFL)
 - `licenses/` credits and licence text (also shipped in the download)
 
 ## Licence
