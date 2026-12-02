@@ -1,6 +1,6 @@
 # Credits
 
-Unofficial Plaits Extended is a community port. It is not made, endorsed or supported by Mutable Instruments,
+Weaves Extended is a community port. It is not made, endorsed or supported by Mutable Instruments,
 Emilie Gillet, or Rubato Audio. All the code it is built from is MIT licensed; each author keeps their copyright.
 
 ## Models by author

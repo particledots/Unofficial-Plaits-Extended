@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STATE>
+  <PARAM id="decay" value="0.2099999934434891"/>
+  <PARAM id="engine" value="41.0"/>
+  <PARAM id="envelope" value="1.0"/>
+  <PARAM id="fine" value="0.2700001001358032"/>
+  <PARAM id="fm_amount" value="-0.4399999976158142"/>
+  <PARAM id="harmonics" value="0.7099999785423279"/>
+  <PARAM id="lpg_colour" value="0.8999999761581421"/>
+  <PARAM id="macro" value="0.1799999922513962"/>
+  <PARAM id="mono_out" value="1.0"/>
+  <PARAM id="morph" value="0.6200000047683716"/>
+  <PARAM id="morph_amount" value="-0.8299999833106995"/>
+  <PARAM id="pitch_snap" value="2.0"/>
+  <PARAM id="timbre" value="0.3299999833106995"/>
+  <PARAM id="timbre_amount" value="0.5799999237060547"/>
+  <PARAM id="transpose" value="-7.0"/>
+</STATE>

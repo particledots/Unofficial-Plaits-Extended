@@ -39,6 +39,17 @@ jobs:
             codesign --force --deep -s - "$b"
           done
 
+      - name: Check the plug-in's identity did not change (only its displayed name)
+        run: |
+          PL=build/PlaitsExtended_artefacts/Release/AU/*.component/Contents/Info.plist
+          cat $PL | grep -A1 -E "<key>(type|subtype|manufacturer|name)</key>"
+          ok=1
+          grep -A1 "<key>type</key>" $PL | grep -q aumu || ok=0
+          grep -A1 "<key>subtype</key>" $PL | grep -q PlEx || ok=0
+          grep -A1 "<key>manufacturer</key>" $PL | grep -q Ptdt || ok=0
+          grep -A1 "<key>name</key>" $PL | grep -q "particledots: Weaves Extended" || ok=0
+          [ $ok -eq 1 ] || { echo "::error::AU identity is not aumu / PlEx / Ptdt / particledots: Weaves Extended"; exit 1; }
+
       - name: Package
         run: |
           mkdir -p dist
@@ -53,11 +64,14 @@ jobs:
           1. Unzip.
           2. Open Terminal and run:   xattr -dr com.apple.quarantine ~/Downloads/Plaits-Extended-macOS/*
              (adjust the path if you unzipped elsewhere; this clears the "downloaded from internet" block)
-          3. Copy "Unofficial Plaits Extended.component" to  ~/Library/Audio/Plug-Ins/Components/
-             Copy "Unofficial Plaits Extended.vst3"       to  ~/Library/Audio/Plug-Ins/VST3/
-          4. In Logic: Settings > Plug-in Manager > rescan.
+          3. Copy "Weaves Extended.component" to  ~/Library/Audio/Plug-Ins/Components/
+             Copy "Weaves Extended.vst3"       to  ~/Library/Audio/Plug-Ins/VST3/
+             This plug-in used to be called "Unofficial Plaits Extended". Delete the old
+             "Unofficial Plaits Extended.component" and ".vst3" from those folders by hand (the easy installer removes the old
+             .component for you). Your old projects still open: the plug-in is the same one, only its name changed.
+          4. In Logic: Settings > Plug-in Manager > rescan (Reset & Rescan Selection; restart Logic if the old name still shows).
           5. It is a plain instrument (no audio input): make a Software Instrument track, click its
-             Instrument slot, and choose Audio Units > particledots > Unofficial Plaits Extended. Play it from a MIDI keyboard.
+             Instrument slot, and choose Audio Units > particledots > Weaves Extended. Play it from a MIDI keyboard.
           6. Notes: a few percussion models (Kick, Skins, Circuit Zaps, Metalwork) only sound when triggered, so use the
              Ping or Gate envelope with them; in Drone mode they stay silent, as they do on the hardware.
           7. Credits and licences: see the "licenses" folder, and the ABOUT button in the plug-in.
@@ -83,3 +97,42 @@ jobs:
           ./build/plugin_test > plugin_test.log 2>&1; rc=$?; cat plugin_test.log
           if [ $rc -ne 0 ]; then grep -n -E "FAIL" plugin_test.log | head -15 | while IFS= read -r l; do echo "::error::plugin_test: $l"; done; fi
           exit $rc
+
+  plugin-check:
+    # Panel check: runs the plug-in's own code without a host (control list, saved projects, panel fit in drawn pixels, drawing cost) and draws pictures of the panel.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev
+      - name: Configure
+        run: cmake -S . -B check-build -DCMAKE_BUILD_TYPE=Release -DPLAITS_BUILD_PLUGIN=OFF -DPLAITS_BUILD_CHECK=ON
+      - name: Build the check
+        run: cmake --build check-build --target WeavesCheck -j4
+      - name: Run the check
+        shell: bash {0}
+        run: |
+          xvfb_run() { if command -v xvfb-run >/dev/null; then xvfb-run -a "$@"; else "$@"; fi; }
+          BIN=$(find check-build -name WeavesCheck -type f | head -1)
+          xvfb_run "$BIN" > check.log 2>&1; rc=$?; cat check.log
+          if [ $rc -ne 0 ]; then grep -n "FAIL" check.log | head -15 | while IFS= read -r l; do echo "::error::panel check: $l"; done; fi
+          mkdir -p panel-pictures; xvfb_run "$BIN" --snapshot panel-pictures
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panel-pictures
+          path: panel-pictures
+      - name: Publish pictures to the panel-pictures branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash {0}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          cp -R panel-pictures /tmp/pp
+          git checkout --orphan panel-pictures-tmp && git rm -rf . > /dev/null 2>&1
+          cp /tmp/pp/*.png . && git add *.png && git commit -m "Panel pictures for $GITHUB_SHA" > /dev/null
+          git push -f origin HEAD:panel-pictures

@@ -30,6 +30,10 @@ xattr -dr com.apple.quarantine "$SRC" 2>/dev/null
 echo "Your Mac password is needed to write to $DEST (nothing shows while you type)."
 sudo mkdir -p "$DEST" || { read -n 1 -s -r -p "Password failed. Press any key to close."; exit 1; }
 
+# Renamed plug-in: remove the old "Unofficial Plaits Extended" (now "Weaves Extended") so Logic does not list both.
+rm -rf "$OLDDIR/Unofficial Plaits Extended.component"
+if [ -d "$DEST/Unofficial Plaits Extended.component" ]; then sudo rm -rf "$DEST/Unofficial Plaits Extended.component"; echo "Removed the old Unofficial Plaits Extended.component"; fi
+
 FAILED=0
 for C in "${COMPONENTS[@]}"; do
   NAME="$(basename "$C")"

@@ -230,7 +230,7 @@ namespace models
     for e in selected:
         by_author.setdefault(e["author"], []).append(e)
     md = ["# Credits", "",
-          "Unofficial Plaits Extended is a community port. It is not made, endorsed or supported by Mutable Instruments,",
+          "Weaves Extended is a community port. It is not made, endorsed or supported by Mutable Instruments,",
           "Emilie Gillet, or Rubato Audio. All the code it is built from is MIT licensed; each author keeps their copyright.",
           "", "## Models by author", ""]
     for author in sorted(by_author, key=lambda a: (a != "Emilie Gillet", a.lower())):
@@ -247,7 +247,7 @@ namespace models
     (ROOT / "licenses/CREDITS.md").write_text("\n".join(md), encoding="utf-8")
 
     # short plain-text version for the About box
-    about = ["Unofficial Plaits Extended - community port, not a product of Mutable Instruments or Rubato Audio.",
+    about = ["Weaves Extended - community port, not a product of Mutable Instruments or Rubato Audio.",
              "All code is MIT licensed. Models by:"]
     for author in sorted(by_author, key=lambda a: (a != "Emilie Gillet", a.lower())):
         cnt = len(by_author[author])

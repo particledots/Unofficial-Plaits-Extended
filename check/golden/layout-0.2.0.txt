@@ -1,0 +1,15 @@
+engine|Model|v1|choice|0 94 1 1|default 0|Virtual Analog;Waveshaping;Two-op FM;Granular Formant;Harmonic Oscillator;Wavetable;Chords;Speech;Speech Sounds;LPC Words;Swarm;Filtered Noise;Particle Noise;Inharmonic String;Modal Resonator;Analog Bass Drum;Analog Snare;Analog Hi-hat;VA + VCF;Phase Distortion;6-Op FM Bank A;6-Op FM Bank B;6-Op FM Bank C;Wave Terrain;String Machine;Chiptune;Z Filter;Toy;CSaw;Ring Mod;Fold;Buzz;Dual Sync;Granular Cloud;Morph;Noise Bank;Particle Burst;Saw Square;Saw Swarm;Vowel;Harmonics;VOSIM;Plucked;Blown;Struck Bell;Struck Drum;Kick;Snare;Cymbal;Wave Scan;Wave Paraphonic;Fluted;Question Mark;Virtual Analog Variant;Bowed;Sub Osc;Digital Modulation;Saw Comb;Vowel FOF;Raw FM;Triple;Glisson;GENDY;Scanned;Pulsar;Loopback;Lockstep;Tapfield;Phase Weave;Sideband Bank;Attractor;Undertow;Reed Pipe;Phase Flock;Rulefield;Spectral Spiral;Shakers;Brass;Helix;Skins;Circuit Zaps;Metalwork;Bytebeat;Diatonic Chord;Scale Stack;Wavetable Diatonic Chord;Wavetable Scale Stack;Analog Clap;Analog Percussion;Freshets Formant;BubbleTime;ZxPhase48k;ZxPulse48k;Acid;Supersaw Chords
+harmonics|Harmonics|v1|float|0 1 0.0001 1|default 0.5
+timbre|Timbre|v1|float|0 1 0.0001 1|default 0.5
+morph|Morph|v1|float|0 1 0.0001 1|default 0.5
+macro|Macro 4|v1|float|0 1 0.0001 1|default 0.5
+transpose|Transpose|v1|int|-48 48 1 1|default 0
+fine|Fine Tune|v1|float|-1 1 0.001 1|default 0
+pitch_snap|Pitch Snap|v2|choice|0 2 1 1|default 0|Off;Steps;Semitones
+fm_amount|FM Amount|v1|float|-1 1 0.0001 1|default 0
+timbre_amount|Timbre Amount|v1|float|-1 1 0.0001 1|default 0
+morph_amount|Morph Amount|v1|float|-1 1 0.0001 1|default 0
+decay|Decay|v1|float|0 1 0.0001 1|default 0.5
+lpg_colour|LPG Colour|v1|float|0 1 0.0001 1|default 0.5
+envelope|Envelope|v1|choice|0 2 1 1|default 0|Ping (decay knob);Gate (velocity);Drone (no trigger)
+mono_out|Mono Out|v1|bool|0 1 1 1|default 0

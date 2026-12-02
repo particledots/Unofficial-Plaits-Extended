@@ -34,6 +34,13 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
 
+    // The panel's zoom (saved with the project, not a control). Index into kZooms; 100% when a project has none.
+    static constexpr int kNumZooms = 5;
+    static constexpr float kZooms[kNumZooms] = { 0.75f, 1.0f, 1.25f, 1.5f, 2.0f };
+    static constexpr int kDefaultZoom = 1;
+    int getZoom() const { return zoom.load(); }
+    void setZoom (int z) { zoom = juce::jlimit (0, kNumZooms - 1, z); }
+
     static const juce::StringArray& engineNames();
     static const juce::StringArray& envelopeNames();
 
@@ -42,6 +49,7 @@ private:
     PlaitsEngine::Params readParams() const;
 
     PlaitsEngine engine;
+    std::atomic<int> zoom { kDefaultZoom };
     std::vector<uint8_t> triggerFlags, gateFlags;
     std::vector<float> noteValues, velValues, scratchL, scratchR;
 
